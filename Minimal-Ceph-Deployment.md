@@ -64,11 +64,9 @@ Assuming that completed without error, the cluster is ok.
 
  ```
  # ceph -s
-cluster:
+  cluster:
     id:     47e7781d-d663-49eb-8cd3-5a1b258fa11d
     health: HEALTH_WARN
-            application not enabled on 1 pool(s)
-            too few PGs per OSD (16 < min 30)
             mon mycentos7 is low on available space
 
   services:
@@ -77,10 +75,10 @@ cluster:
     osd: 1 osds: 1 up, 1 in
 
   data:
-    pools:   1 pools, 16 pgs
-    objects: 1 objects, 247 bytes
-    usage:   29738 MB used, 9457 MB / 39196 MB avail
-    pgs:     16 active+clean
+    pools:   0 pools, 0 pgs
+    objects: 0 objects, 0 bytes
+    usage:   29739 MB used, 9457 MB / 39196 MB avail
+    pgs:
  ```
 
 ## Now create pool for yig
