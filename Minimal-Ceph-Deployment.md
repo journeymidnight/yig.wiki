@@ -1,4 +1,4 @@
-# Ceph single node deployment
+# Ceph single node deployment on centos7
 
 This is a minimal ceph deployment. Even though we’re doing a single node deployment, the ‘ceph-deploy’ tool expects to be able to ssh into the local host as root, without password prompts. So before starting, make sure to install ssh keys and edit /etc/ssh/sshd_config to set PermitRootLogin to yes. Everything that follows should also be run as root.
 
@@ -14,6 +14,19 @@ ceph-deploy will create some config files in the local directory, so it is best 
  ```
  # mkdir ceph-deploy
  # cd ceph-deploy
+ ```
+
+Add ceph repo
+
+ ```
+ # cat /etc/yum.repos.d/ceph.repo
+[ceph]
+name=ceph repo
+baseurl=http://download.ceph.com/rpm-luminous/el7/x86_64
+enabled=1
+gpgcheck=1
+type=repo-md
+gpgkey=https://download.ceph.com/keys/release.asc
  ```
 
 Make sure that the hostname for the local machine is resolvable, both with domain name and unqualified. If it is not, then add entries to /etc/hosts to make it resolve. The first step simply creates the basic config file for ceph-deploy
